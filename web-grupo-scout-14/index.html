@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo Scout No. 14 "San José La Salle" — Guayaquil</title>
+  <style>
+    :root {
+      --vino: #6e1623;
+      --vino-oscuro: #460b14;
+      --dorado: #c99a2e;
+      --dorado-claro: #f7eed4;
+      --bosque: #1f4e3d;
+      --bosque-claro: #e7f2ed;
+      --fondo: #f5f3ee;
+      --tarjeta: #ffffff;
+      --texto: #1f2421;
+      --muted: #5c6660;
+      --borde: #dfd9cc;
+      --sombra: 0 8px 24px rgba(31, 36, 33, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 0;
+      opacity: 0.045;
+      transform: rotate(-22deg);
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--vino);
+      text-transform: uppercase;
+      user-select: none;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 20px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--vino-oscuro) 0%, var(--vino) 58%, var(--bosque) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 26px;
+      box-shadow: var(--sombra);
+      border: 2px solid rgba(201, 154, 46, 0.45);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .emblem-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px dashed var(--dorado);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.7rem;
+      padding: 6px;
+      color: var(--dorado-claro);
+    }
+
+    .emblem-box strong { font-size: 1.1rem; color: #fff; }
+
+    .hero-center h1 { font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.15; }
+    .hero-center .sub { margin-top: 4px; font-size: 1.02rem; color: var(--dorado-claro); font-weight: 600; }
+    .hero-center .motto { margin-top: 6px; font-size: 0.85rem; opacity: 0.9; font-style: italic; }
+
+    .flag-box {
+      min-width: 112px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    .flag-stripes {
+      height: 18px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 6px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .flag-stripes span:nth-child(1) { flex: 1; background: var(--vino); }
+    .flag-stripes span:nth-child(2) { flex: 1; background: #fff; }
+    .flag-stripes span:nth-child(3) { flex: 1; background: var(--bosque); }
+
+    .toolbar {
+      margin-top: 16px;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    }
+
+    .control-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+
+    select, input[type="search"], input[type="text"], textarea {
+      border: 1px solid #c9c3b5;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--texto);
+      font-family: inherit;
+    }
+
+    input[type="search"] { min-width: 210px; }
+
+    .btn-ghost {
+      background: #faf9f5;
+      border: 1px solid #cfc8b8;
+      color: var(--texto);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--vino); color: var(--vino); }
+
+    .status-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .status-pill.connected {
+      background: var(--bosque-claro);
+      color: var(--bosque);
+      border-color: #b6d6c7;
+    }
+    .status-pill.demo {
+      background: var(--dorado-claro);
+      color: #6f4e05;
+      border-color: #e4c678;
+    }
+
+    nav.main-tabs {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--borde);
+      background: var(--tarjeta);
+      color: var(--texto);
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--vino);
+      color: #fff;
+      border-color: var(--vino);
+      box-shadow: 0 4px 12px rgba(110, 22, 35, 0.22);
+    }
+
+    .section-panel { margin-top: 20px; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 { font-size: 1.3rem; color: var(--vino-oscuro); }
+    .section-header p { font-size: 0.88rem; color: var(--muted); }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .unit-card {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 15px;
+      padding: 16px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .unit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #eeeae0;
+      padding-bottom: 10px;
+    }
+
+    .unit-title { font-size: 1.12rem; font-weight: 700; color: var(--bosque); }
+    .unit-year-tag {
+      background: var(--dorado-claro);
+      color: #6f4e05;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .unit-elements { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .chip-btn {
+      background: #f8f6f0;
+      border: 1px solid #dcd5c5;
+      color: var(--texto);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--dorado-claro); border-color: var(--dorado); }
+
+    .patrol-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+
+    .patrol-row {
+      background: #faf9f5;
+      border: 1px solid #e7e1d3;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .patrol-row:hover { border-color: var(--vino); background: #fff; }
+    .patrol-name { font-weight: 700; font-size: 0.9rem; color: var(--texto); }
+    .patrol-meta { font-size: 0.78rem; color: var(--muted); }
+
+    .ribbon-swatch {
+      width: 14px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .bullet-card {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 13px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      cursor: pointer;
+    }
+    .bullet-card:hover { border-color: var(--vino); transform: translateY(-2px); }
+
+    .bullet-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--vino); }
+    .bullet-title { font-size: 1rem; font-weight: 700; margin-top: 3px; }
+    .bullet-desc { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    .media-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #f0ece2;
+      font-size: 0.75rem;
+      color: var(--bosque);
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 20, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid #e6e2d8;
+      padding-bottom: 12px;
+    }
+
+    .close-btn {
+      background: #f2efe8;
+      border: none;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subtabs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .subtab-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: #faf9f5;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .subtab-btn.active { background: var(--bosque); color: #fff; border-color: var(--bosque); }
+
+    .modal-body { margin-top: 14px; }
+
+    .entry-box {
+      background: #faf9f5;
+      border: 1px solid #e6e1d5;
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .entry-box strong { display: block; font-size: 0.92rem; color: var(--vino-oscuro); }
+    .entry-box small { color: var(--muted); font-size: 0.76rem; }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 8px;
+      margin-top: 8px;
+      display: block;
+      border: 1px solid #ddd;
+    }
+
+    .form-grid { margin-top: 12px; display: grid; gap: 10px; }
+    .field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+
+    .btn-primary {
+      background: var(--vino);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-weight: 600;
+      cursor: pointer;
+      justify-self: start;
+    }
+    .btn-primary:hover { background: var(--vino-oscuro); }
+
+    @media (max-width: 720px) {
+      header.hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark">SIGNUM FIDEI · GRUPO SCOUT 14</div>
+
+  <div class="app-shell">
+    <header class="hero">
+      <div class="emblem-box">
+        <span>ESCUDO</span>
+        <strong>GRUPO 14</strong>
+        <span>Guayaquil</span>
+      </div>
+      <div class="hero-center">
+        <h1>Grupo Scout No. 14</h1>
+        <div class="sub">San José La Salle</div>
+        <div class="motto">“Signum fidei” — Portal Histórico, Formativo y de Bitácora Semanal</div>
+      </div>
+      <div class="flag-box">
+        <div class="flag-stripes">
+          <span></span><span></span><span></span>
+        </div>
+        <div><strong>Bandera Grupo 14</strong></div>
+        <div>Manada · Tropa · Caminantes · Clan</div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="control-group">
+        <label for="yearSelect">Año:</label>
+        <select id="yearSelect"></select>
+
+        <label for="searchInput">Buscar:</label>
+        <input id="searchInput" type="search" placeholder="Seisena, patrulla, equipo, actividad..." />
+      </div>
+
+      <div class="control-group">
+        <button class="btn-ghost" id="reloadSheetBtn" type="button">Actualizar datos</button>
+        <span class="status-pill demo" id="sheetStatusPill" title="Haz clic para pegar tus enlaces CSV de Google Sheets">
+          Configurar Google Sheet CSV
+        </span>
+      </div>
+    </div>
+
+    <nav class="main-tabs" id="mainTabs">
+      <button class="tab-btn active" data-tab="unidades">Unidades, Patrullas y Equipos</button>
+      <button class="tab-btn" data-tab="actividades">Actividades Destacables</button>
+      <button class="tab-btn" data-tab="adelanto">Plan de Adelanto, Insignias y Manuales</button>
+      <button class="tab-btn" data-tab="comunidad">Staff y Guardián de Leyendas</button>
+      <button class="tab-btn" data-tab="institucional">Enlaces, Formularios, Reconocimientos y Metas</button>
+    </nav>
+
+    <main id="contentArea" class="section-panel"></main>
+  </div>
+
+  <!-- Modal Universal con 4 pestañas en cada viñeta -->
+  <div class="modal-backdrop" id="mediaModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="bullet-cat" id="modalCategory"></div>
+          <h3 id="modalTitle" style="font-size: 1.25rem; margin-top: 2px;"></h3>
+          <p id="modalSubtitle" style="font-size: 0.85rem; color: var(--muted);"></p>
+        </div>
+        <button class="close-btn" id="closeMediaModalBtn" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="subtabs" id="modalSubtabs">
+        <button class="subtab-btn active" data-subtab="fotos">Fotos / Imágenes</button>
+        <button class="subtab-btn" data-subtab="notas">Blog / Notas</button>
+        <button class="subtab-btn" data-subtab="videos">Videos</button>
+        <button class="subtab-btn" data-subtab="links">Links</button>
+      </div>
+
+      <div class="modal-body" id="mediaModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Configuración Enlaces CSV Google Sheets -->
+  <div class="modal-backdrop" id="configModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="bullet-cat">Conexión en vivo con Google Drive</div>
+          <h3 style="font-size: 1.2rem; margin-top: 2px;">Enlaces CSV de Google Sheets</h3>
+        </div>
+        <button class="close-btn" id="closeConfigModalBtn" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
+          En tu hoja <strong>Base_Grupo_Scout_14_San_Jose_La_Salle</strong>, ve a <em>Archivo → Compartir → Publicar en la web</em>, elige formato <strong>Valores separados por comas (.csv)</strong> y pega aquí ambos enlaces:
+        </p>
+        <form class="form-grid" id="sheetConfigForm">
+          <div>
+            <label class="field-label" for="csvRegistrosInput">1. Enlace CSV de pestaña "Registros_Web"</label>
+            <input id="csvRegistrosInput" type="text" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv" />
+          </div>
+          <div>
+            <label class="field-label" for="csvUnidadesInput">2. Enlace CSV de pestaña "Unidades_Por_Anio"</label>
+            <input id="csvUnidadesInput" type="text" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv" />
+          </div>
+          <button class="btn-primary" type="submit">Conectar y cargar datos ahora</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PEGA AQUÍ TUS DOS ENLACES CSV PUBLICADOS DESDE GOOGLE SHEETS
+    // =========================================================================
+    const DEFAULT_CSV_REGISTROS_WEB = "PEGA_AQUI_TU_ENLACE_CSV_REGISTROS_WEB";
+    const DEFAULT_CSV_UNIDADES_ANIO = "PEGA_AQUI_TU_ENLACE_CSV_UNIDADES_POR_ANIO";
+    // =========================================================================
+
+    const CONFIG_STORAGE_KEY = "gs14_sheet_urls_v1";
+
+    function getSheetConfig() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY) || "{}"); } catch (e) {}
+      const reg = saved.registrosUrl || (DEFAULT_CSV_REGISTROS_WEB.startsWith("http") ? DEFAULT_CSV_REGISTROS_WEB : "");
+      const uni = saved.unidadesUrl || (DEFAULT_CSV_UNIDADES_ANIO.startsWith("http") ? DEFAULT_CSV_UNIDADES_ANIO : "");
+      return { registrosUrl: reg, unidadesUrl: uni };
+    }
+
+    function createEmptyMedia() {
+      return { fotos: [], notas: [], videos: [], links: [] };
+    }
+
+    const UNIT_ELEMENTS_MAP = {
+      "Manada": ["Oración", "Máximas", "Bandera", "Tótem", "Cintas de seisenas"],
+      "Unidad Scout": ["Oración", "Ley Scout", "Principios / Virtudes", "Promesa de patrulla", "Bandera", "Tótem", "Cintas de patrullas"],
+      "Comunidad de Caminantes": ["Oración", "Cronos (grito, lema)", "Bandera"],
+      "Clan": ["Oración", "Olimpo (grito, lema)", "Bandera"]
+    };
+
+    const BASE_CATALOG = [
+      ...[
+        "Playatón", "Tapatón", "Feria de especialidades", "Día del Lobato", "Campamentos",
+        "Caminatas", "Evento Fundación de grupo", "Evento Fin de año", "Rally de Manada",
+        "RoverMoot", "JamCam", "Jamboree", "JOTA/JOTI"
+      ].map((titulo) => ({
+        tab: "actividades", categoria: "Actividades destacables", titulo,
+        descripcion: `Fotos, notas/blog, videos y enlaces de ${titulo}.`
+      })),
+      ...["Manada", "Tropa", "Pioneros", "Clan"].map((rama) => ({
+        tab: "adelanto", categoria: "Plan de adelanto · Esquema Gilwell", titulo: `Gilwell — ${rama}`,
+        descripcion: `Fotos, notas, videos y enlaces para ${rama}.`
+      })),
+      ...["Manada", "Unidad Scout", "Comunidad de Caminantes", "Clan"].map((rama) => ({
+        tab: "adelanto", categoria: "Plan de adelanto · Esquema MacPRO", titulo: `MacPRO — ${rama}`,
+        descripcion: `Fotos, notas, videos y enlaces para ${rama}.`
+      })),
+      ...["Manada", "Tropa", "Pioneros", "Clan"].map((rama) => ({
+        tab: "adelanto", categoria: "Insignias · Gilwell", titulo: `Insignia Gilwell — ${rama}`,
+        descripcion: `Fotos, notas, videos y enlaces de insignia Gilwell (${rama}).`
+      })),
+      ...["Manada", "Unidad Scout", "Comunidad de Caminantes", "Clan"].map((rama) => ({
+        tab: "adelanto", categoria: "Insignias · MacPRO", titulo: `Insignia MacPRO — ${rama}`,
+        descripcion: `Fotos, notas, videos y enlaces para ${rama}.`
+      })),
+      ...["Manada", "Unidad Scout", "Comunidad de Caminantes", "Clan"].map((rama) => ({
+        tab: "adelanto", categoria: "Manuales", titulo: `Manual — ${rama}`,
+        descripcion: `Fotos, notas, videos y enlaces para ${rama}.`
+      })),
+      ...[
+        "Dirigentes", "Colaboradores", "Comité de Padres de Familia",
+        "Representante de entidad Patrocinadora", "Asesor espiritual", "Viejos Lobos"
+      ].map((titulo) => ({
+        tab: "comunidad", categoria: "Staff", titulo,
+        descripcion: `Fotos, notas, videos y enlaces de ${titulo}.`
+      })),
+      ...[
+        { titulo: "Historias y anécdotas vividas en el grupo", descripcion: "Relatos, fotos, videos y enlaces del Grupo 14." },
+        { titulo: "Rincón de los viejos lobos", descripcion: "Anécdotas contadas por antiguos integrantes del grupo." },
+        { titulo: "Jefes de grupo (organizados por año)", descripcion: "Historial cronológico de Jefes de Grupo." },
+        { titulo: "Cancionero scout", descripcion: "Letras, grabaciones, videos y enlaces de cantos." },
+        { titulo: "Estatutos y reglamentos del grupo", descripcion: "Normativa interna del Grupo Scout No. 14 San José La Salle." },
+        { titulo: "Estatutos y reglamentos de la ASE", descripcion: "Documentos y enlaces de la Asociación de Scouts del Ecuador." }
+      ].map((g) => ({ tab: "comunidad", categoria: "Guardián de Leyendas", ...g })),
+      ...[
+        "Asociación Scouts del Ecuador", "Universidad Scout", "SOS", "Orión", "SIS Scout", "WOSM"
+      ].map((titulo) => ({
+        tab: "institucional", categoria: "Links institucionales", titulo,
+        descripcion: `Acceso directo, fotos, notas y videos de ${titulo}.`
+      })),
+      ...["Acreditaciones del grupo", "Acreditaciones de dirigentes"].map((titulo) => ({
+        tab: "institucional", categoria: "Reconocimientos", titulo,
+        descripcion: `Fotos, notas, videos y enlaces de ${titulo}.`
+      })),
+      ...[
+        "Consentimiento para actividad scout", "Ficha médica",
+        "Consentimiento uso de imagen", "Compromiso dirigentes"
+      ].map((titulo) => ({
+        tab: "institucional", categoria: "Formularios", titulo,
+        descripcion: `Fotos, notas, videos y enlaces para ${titulo}.`
+      })),
+      ...["Earth Tribe", "Messenger of Peace", "Life Leader", "Health Allies"].map((titulo) => ({
+        tab: "institucional", categoria: "Metas internacionales", titulo,
+        descripcion: `Fotos, notas, videos y enlaces de ${titulo}.`
+      }))
+    ];
+
+    const state = {
+      activeTab: "unidades",
+      year: "2026",
+      search: "",
+      registrosRows: [],
+      unidadesRows: [],
+      selectedItem: null,
+      activeSubtab: "fotos"
+    };
+
+    // Parser CSV robusto (soporta comillas, comas y saltos de línea dentro de celdas)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        const next = text[i + 1];
+
+        if (c === '"') {
+          if (inQuotes && next === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (c === "," && !inQuotes) {
+          row.push(field.trim());
+          field = "";
+        } else if ((c === "\n" || (c === "\r" && next === "\n")) && !inQuotes) {
+          if (c === "\r") i++;
+          row.push(field.trim());
+          if (row.some((cell) => cell !== "")) rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += c;
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some((cell) => cell !== "")) rows.push(row);
+      }
+
+      if (!rows.length) return [];
+      const headers = rows[0].map((h) => h.toLowerCase().trim());
+      return rows.slice(1).map((r) => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = (r[idx] || "").trim(); });
+        return obj;
+      });
+    }
+
+    function getFallbackData() {
+      return {
+        unidades: [
+          { anio: "2026", unidad: "Manada", subunidad_o_patrulla: "Mowgli", subgrupos_seisenas_equipos: "Seisena 1, Seisena 2, Seisena 3, Seisena 4", grito_lema: "Lema y grito Mowgli", url_banderin: "", url_medallon: "", color_cinta: "#eab308", aprobado: "SI" },
+          { anio: "2026", unidad: "Manada", subunidad_o_patrulla: "Kalu", subgrupos_seisenas_equipos: "Seisena 1, Seisena 2, Seisena 3, Seisena 4", grito_lema: "Lema y grito Kalu", url_banderin: "", url_medallon: "", color_cinta: "#f59e0b", aprobado: "SI" },
+          { anio: "2026", unidad: "Unidad Scout", subunidad_o_patrulla: "Mafeking", subgrupos_seisenas_equipos: "Patrulla 1, Patrulla 2, Patrulla 3, Patrulla 4", grito_lema: "Grito y lema Mafeking", url_banderin: "", url_medallon: "", color_cinta: "#15803d", aprobado: "SI" },
+          { anio: "2026", unidad: "Unidad Scout", subunidad_o_patrulla: "Zulu", subgrupos_seisenas_equipos: "Patrulla 1, Patrulla 2, Patrulla 3, Patrulla 4", grito_lema: "Grito y lema Zulu", url_banderin: "", url_medallon: "", color_cinta: "#991b1b", aprobado: "SI" },
+          { anio: "2026", unidad: "Comunidad de Caminantes", subunidad_o_patrulla: "Cronos", subgrupos_seisenas_equipos: "Equipo 1, Equipo 2, Equipo 3, Equipo 4", grito_lema: "Grito y lema Cronos", url_banderin: "", url_medallon: "", color_cinta: "#1d4ed8", aprobado: "SI" },
+          { anio: "2026", unidad: "Clan", subunidad_o_patrulla: "Olimpo", subgrupos_seisenas_equipos: "Equipo Olimpo", grito_lema: "Grito y lema Olimpo", url_banderin: "", url_medallon: "", color_cinta: "#4338ca", aprobado: "SI" }
+        ],
+        registros: [
+          { anio: "2026", pestana: "actividades", categoria: "Actividades destacables", vineta: "Playatón", tipo: "fotos", titulo: "Jornada Playatón 2026", contenido: "Participación de Manada, Tropa, Caminantes y Clan en limpieza costera", url: "https://drive.google.com/", autor: "Grupo Scout No. 14", fecha: "2026-08-20", aprobado: "SI" },
+          { anio: "2026", pestana: "unidades", categoria: "Comunidad de Caminantes", vineta: "Cronos", tipo: "notas", titulo: "Proyecto Mensajeros por la Paz", contenido: "Crónica del servicio comunitario realizado por los equipos de Cronos", url: "", autor: "Comunidad Cronos", fecha: "2026-07-25", aprobado: "SI" },
+          { anio: "TODOS", pestana: "institucional", categoria: "Links institucionales", vineta: "SIS Scout", tipo: "links", titulo: "Acceso directo a plataforma SIS Scout ASE", contenido: "Portal de registro y acreditación de la Asociación de Scouts del Ecuador", url: "https://ecuador.siscout.org/", autor: "Jefatura de Grupo", fecha: "2026-01-10", aprobado: "SI" }
+        ]
+      };
+    }
+
+    async function loadDataFromSheets() {
+      const cfg = getSheetConfig();
+      const pill = document.getElementById("sheetStatusPill");
+
+      if (!cfg.registrosUrl && !cfg.unidadesUrl) {
+        const fb = getFallbackData();
+        state.unidadesRows = fb.unidades;
+        state.registrosRows = fb.registros;
+        pill.className = "status-pill demo";
+        pill.textContent = "Conectar Google Sheet CSV";
+        render();
+        return;
+      }
+
+      pill.textContent = "Sincronizando Sheet...";
+      try {
+        const [regRes, uniRes] = await Promise.all([
+          cfg.registrosUrl ? fetch(cfg.registrosUrl).then((r) => r.text()) : Promise.resolve(""),
+          cfg.unidadesUrl ? fetch(cfg.unidadesUrl).then((r) => r.text()) : Promise.resolve("")
+        ]);
+
+        const fb = getFallbackData();
+        state.registrosRows = regRes ? parseCSV(regRes) : fb.registros;
+        state.unidadesRows = uniRes ? parseCSV(uniRes) : fb.unidades;
+
+        pill.className = "status-pill connected";
+        pill.textContent = "Conectado a Google Sheet";
+      } catch (err) {
+        console.error(err);
+        const fb = getFallbackData();
+        state.unidadesRows = fb.unidades;
+        state.registrosRows = fb.registros;
+        pill.className = "status-pill demo";
+        pill.textContent = "Error al leer CSV (revisar enlace)";
+      }
+      render();
+    }
+
+    function isApproved(row) {
+      return (row.aprobado || "").toUpperCase() === "SI";
+    }
+
+    function matchesYear(rowYear) {
+      const y = (rowYear || "").toUpperCase();
+      return y === state.year || y === "TODOS";
+    }
+
+    function matchesSearch(text) {
+      if (!state.search.trim()) return true;
+      return text.toLowerCase().includes(state.search.trim().toLowerCase());
+    }
+
+    function syncYearSelect() {
+      const yearsSet = new Set(["2026"]);
+      state.unidadesRows.forEach((r) => { if (/^\d{4}$/.test(r.anio)) yearsSet.add(r.anio); });
+      state.registrosRows.forEach((r) => { if (/^\d{4}$/.test(r.anio)) yearsSet.add(r.anio); });
+      const years = Array.from(yearsSet).sort().reverse();
+      if (!years.includes(state.year)) state.year = years[0];
+
+      const sel = document.getElementById("yearSelect");
+      sel.innerHTML = years.map((y) => `<option value="${y}" ${y === state.year ? "selected" : ""}>${y}</option>`).join("");
+    }
+
+    function collectMediaForVineta(vinetaName, pestanaFilter = null) {
+      const media = createEmptyMedia();
+      const target = vinetaName.toLowerCase().trim();
+
+      state.registrosRows.forEach((r) => {
+        if (!isApproved(r)) return;
+        if (!matchesYear(r.anio)) return;
+        if (pestanaFilter && (r.pestana || "").toLowerCase() !== pestanaFilter) return;
+        if ((r.vineta || "").toLowerCase().trim() !== target) return;
+
+        const tipo = (r.tipo || "notas").toLowerCase();
+        const entry = {
+          titulo: r.titulo || vinetaName,
+          contenido: r.contenido || "",
+          url: r.url || "",
+          autor: r.autor || "Grupo Scout No. 14",
+          fecha: r.fecha || ""
+        };
+        if (media[tipo]) media[tipo].push(entry);
+      });
+
+      return media;
+    }
+
+    function render() {
+      syncYearSelect();
+      if (state.activeTab === "unidades") {
+        renderUnits();
+      } else {
+        renderGeneralTab();
+      }
+    }
+
+    function renderUnits() {
+      const approvedUnits = state.unidadesRows.filter((r) => isApproved(r) && matchesYear(r.anio));
+      const grouped = new Map();
+
+      approvedUnits.forEach((r) => {
+        const uName = r.unidad || "Unidad";
+        if (!grouped.has(uName)) grouped.set(uName, []);
+        grouped.get(uName).push(r);
+      });
+
+      const cardsHtml = [];
+      grouped.forEach((patrolRows, unitName) => {
+        const elements = UNIT_ELEMENTS_MAP[unitName] || ["Oración", "Bandera", "Tótem"];
+        const blob = `${unitName} ${elements.join(" ")} ${patrolRows.map(p => `${p.subunidad_o_patrulla} ${p.subgrupos_seisenas_equipos} ${p.grito_lema}`).join(" ")}`;
+        if (!matchesSearch(blob)) return;
+
+        cardsHtml.push(`
+          <article class="unit-card">
+            <div class="unit-top">
+              <div class="unit-title">${escapeHtml(unitName)}</div>
+              <span class="unit-year-tag">Año ${state.year}</span>
+            </div>
+            <div class="unit-elements">
+              ${elements.map((el) => `
+                <button class="chip-btn" type="button" onclick="openVinetaModal('${escapeAttr(unitName)} · Año ${state.year}', '${escapeAttr(el)}', 'Elemento de ${escapeAttr(unitName)}', 'unidades')">${escapeHtml(el)}</button>
+              `).join("")}
+            </div>
+            <div class="patrol-list">
+              ${patrolRows.map((p) => {
+                const subText = [p.subgrupos_seisenas_equipos, p.grito_lema].filter(Boolean).join(" · ");
+                return `
+                  <div class="patrol-row" onclick="openVinetaModal('${escapeAttr(unitName)} · Año ${state.year}', '${escapeAttr(p.subunidad_o_patrulla)}', '${escapeAttr(subText)}', 'unidades')">
+                    <div>
+                      <div class="patrol-name">${escapeHtml(p.subunidad_o_patrulla)}</div>
+                      <div class="patrol-meta">${escapeHtml(subText)}</div>
+                    </div>
+                    <div class="ribbon-swatch" style="background:${escapeHtml(p.color_cinta || "#6e1623")}"></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </article>
+        `);
+      });
+
+      document.getElementById("contentArea").innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2>Unidades, Patrullas, Seisenas y Equipos (${state.year})</h2>
+            <p>Edita los nombres en la pestaña <strong>Unidades_Por_Anio</strong> de tu Google Sheet y pulsa <em>Actualizar datos</em>.</p>
+          </div>
+        </div>
+        <div class="units-grid">
+          ${cardsHtml.join("") || `<p style="color:var(--muted);">No hay unidades registradas para ${state.year}.</p>`}
+        </div>
+      `;
+    }
+
+    function renderGeneralTab() {
+      // Combina el catálogo base del PDF + cualquier viñeta nueva agregada en Registros_Web
+      const itemsMap = new Map();
+      BASE_CATALOG.filter((it) => it.tab === state.activeTab).forEach((it) => {
+        itemsMap.set(it.titulo.toLowerCase(), { ...it });
+      });
+
+      state.registrosRows.forEach((r) => {
+        if (!isApproved(r) || !matchesYear(r.anio)) return;
+        if ((r.pestana || "").toLowerCase() !== state.activeTab) return;
+        const key = (r.vineta || "").toLowerCase();
+        if (key && !itemsMap.has(key)) {
+          itemsMap.set(key, {
+            tab: state.activeTab,
+            categoria: r.categoria || "General",
+            titulo: r.vineta,
+            descripcion: `Fotos, notas/blog, videos y enlaces de ${r.vineta}.`
+          });
+        }
+      });
+
+      const items = Array.from(itemsMap.values()).filter((it) =>
+        matchesSearch(`${it.categoria} ${it.titulo} ${it.descripcion}`)
+      );
+
+      const titles = {
+        actividades: "Actividades Destacables",
+        adelanto: "Plan de Adelanto (Gilwell y MacPRO), Insignias y Manuales",
+        comunidad: "Staff y Guardián de Leyendas",
+        institucional: "Links, Reconocimientos, Formularios y Metas Internacionales"
+      };
+
+      document.getElementById("contentArea").innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2>${titles[state.activeTab]}</h2>
+            <p>Cada viñeta muestra los registros aprobados (<code>aprobado = SI</code>) de tu Google Sheet.</p>
+          </div>
+        </div>
+        <div class="items-grid">
+          ${items.map((it) => {
+            const media = collectMediaForVineta(it.titulo, state.activeTab);
+            return `
+              <article class="bullet-card" onclick="openVinetaModal('${escapeAttr(it.categoria)}', '${escapeAttr(it.titulo)}', '${escapeAttr(it.descripcion)}', '${escapeAttr(state.activeTab)}')">
+                <div>
+                  <div class="bullet-cat">${escapeHtml(it.categoria)}</div>
+                  <div class="bullet-title">${escapeHtml(it.titulo)}</div>
+                  <div class="bullet-desc">${escapeHtml(it.descripcion)}</div>
+                </div>
+                <div class="media-counts">
+                  <span>Fotos: ${media.fotos.length}</span>
+                  <span>Notas: ${media.notas.length}</span>
+                  <span>Videos: ${media.videos.length}</span>
+                  <span>Links: ${media.links.length}</span>
+                </div>
+              </article>
+            `;
+          }).join("") || `<p style="color:var(--muted);">No se encontraron elementos con ese filtro.</p>`}
+        </div>
+      `;
+    }
+
+    window.openVinetaModal = function(category, title, subtitle, pestana) {
+      state.selectedItem = {
+        category,
+        title,
+        subtitle,
+        media: collectMediaForVineta(title, pestana)
+      };
+      state.activeSubtab = "fotos";
+      document.getElementById("modalCategory").textContent = category;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle;
+      syncSubtabButtons();
+      renderModalBody();
+      document.getElementById("mediaModal").classList.add("open");
+    };
+
+    function syncSubtabButtons() {
+      document.querySelectorAll(".subtab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.subtab === state.activeSubtab);
+      });
+    }
+
+    function renderModalBody() {
+      const body = document.getElementById("mediaModalBody");
+      const sub = state.activeSubtab;
+      const list = state.selectedItem.media[sub] || [];
+
+      if (!list.length) {
+        body.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Aún no hay registros aprobados en <strong>${sub}</strong> para esta viñeta. Agrega una fila en la pestaña <code>Registros_Web</code> de tu Google Sheet con <code>vineta = ${escapeHtml(state.selectedItem.title)}</code>, <code>tipo = ${escapeHtml(sub)}</code> y <code>aprobado = SI</code>.</p>`;
+        return;
+      }
+
+      body.innerHTML = list.map((entry) => {
+        const isDirectImage = sub === "fotos" && /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(entry.url || "");
+        return `
+          <div class="entry-box">
+            <strong>${escapeHtml(entry.titulo)}</strong>
+            <small>${escapeHtml(entry.autor)}${entry.fecha ? " · " + escapeHtml(entry.fecha) : ""}</small>
+            ${entry.contenido ? `<p style="margin-top:6px;font-size:0.9rem;">${escapeHtml(entry.contenido)}</p>` : ""}
+            ${isDirectImage ? `<img class="preview-img" src="${escapeAttr(entry.url)}" alt="${escapeAttr(entry.titulo)}" />` : ""}
+            ${entry.url ? `<div style="margin-top:6px;"><a href="${escapeAttr(entry.url)}" target="_blank" rel="noopener">Abrir enlace / recurso</a></div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function escapeAttr(str) { return escapeHtml(str); }
+
+    document.getElementById("mainTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.activeTab = btn.dataset.tab;
+      render();
+    });
+
+    document.getElementById("modalSubtabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".subtab-btn");
+      if (!btn) return;
+      state.activeSubtab = btn.dataset.subtab;
+      syncSubtabButtons();
+      renderModalBody();
+    });
+
+    document.getElementById("closeMediaModalBtn").addEventListener("click", () => {
+      document.getElementById("mediaModal").classList.remove("open");
+    });
+    document.getElementById("mediaModal").addEventListener("click", (e) => {
+      if (e.target.id === "mediaModal") document.getElementById("mediaModal").classList.remove("open");
+    });
+
+    document.getElementById("sheetStatusPill").addEventListener("click", () => {
+      const cfg = getSheetConfig();
+      document.getElementById("csvRegistrosInput").value = cfg.registrosUrl;
+      document.getElementById("csvUnidadesInput").value = cfg.unidadesUrl;
+      document.getElementById("configModal").classList.add("open");
+    });
+
+    document.getElementById("closeConfigModalBtn").addEventListener("click", () => {
+      document.getElementById("configModal").classList.remove("open");
+    });
+
+    document.getElementById("sheetConfigForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const registrosUrl = document.getElementById("csvRegistrosInput").value.trim();
+      const unidadesUrl = document.getElementById("csvUnidadesInput").value.trim();
+      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify({ registrosUrl, unidadesUrl }));
+      document.getElementById("configModal").classList.remove("open");
+      loadDataFromSheets();
+    });
+
+    document.getElementById("reloadSheetBtn").addEventListener("click", loadDataFromSheets);
+
+    document.getElementById("yearSelect").addEventListener("change", (e) => {
+      state.year = e.target.value;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    loadDataFromSheets();
+  </script>
+</body>
+</html>

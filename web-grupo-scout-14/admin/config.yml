@@ -1,0 +1,22 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "noticias"
+    label: "Noticias y Actividades por Rama"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Título de la actividad", name: "title", widget: "string" }
+      - { label: "Fecha", name: "date", widget: "datetime" }
+      - label: "Rama Scout"
+        name: "rama"
+        widget: "select"
+        options: ["Manada", "Tropa", "Comunidad de Caminantes Cronos", "Clan", "Grupo"]
+      - { label: "Foto principal", name: "image", widget: "image" }
+      - { label: "Reseña / Crónica", name: "body", widget: "markdown" }
